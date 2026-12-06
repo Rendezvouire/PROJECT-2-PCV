@@ -16,6 +16,7 @@ HOG_PADDING = (8, 8)
 HOG_SCALE = 1.05
 HOG_TRIM_Y = 0.125
 HOG_TRIM_X = 0.25
+HOG_MERGE = 0.4
 
 DISP_TOL = 0.15                   
 
