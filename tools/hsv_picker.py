@@ -27,22 +27,25 @@ def main():
                     help="path video stereo | 'webcam' (webcam laptop) | kosong = stereo cam live")
     args = ap.parse_args()
     if args.source == "webcam":
-        cap, stereo, is_file = cv2.VideoCapture(0), False, False
+        cap = cv2.VideoCapture(0)
+        grab, stereo, is_file = (lambda: cap.read()[1]), False, False
     else:
         from core.camera import StereoCamera
-        cap, stereo, is_file = StereoCamera(args.source).cap, True, args.source is not None
+        cam = StereoCamera(args.source)
+        cap = cam.cap
+        grab, stereo, is_file = cam.read_raw, True, args.source is not None
 
     W = "HSV Picker"
-    cv2.namedWindow(W)
+    cv2.namedWindow(W); cv2.namedWindow("Kontrol", cv2.WINDOW_NORMAL)
     for n, m, i in zip(NAMES, MAXS, INIT):
-        cv2.createTrackbar(n, W, i, m, lambda x: None)
+        cv2.createTrackbar(n, "Kontrol", i, m, lambda x: None)
     paused, frame = False, None
     print("spasi=pause  r=pilih objek (drag lalu Enter)  s=simpan  q=keluar")
 
     while True:
         if not paused or frame is None:
-            ok, raw = cap.read()
-            if not ok:
+            raw = grab()
+            if raw is None:
                 if is_file:
                     cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
                     continue
@@ -52,9 +55,9 @@ def main():
             frame = cv2.resize(raw, (C.WORK_W, int(raw.shape[0] * C.WORK_W / raw.shape[1])))
 
         hsv = cv2.cvtColor(cv2.GaussianBlur(frame, (5, 5), 0), cv2.COLOR_BGR2HSV)
-        vals = [cv2.getTrackbarPos(n, W) for n in NAMES]
+        vals = [cv2.getTrackbarPos(n, "Kontrol") for n in NAMES]
         mask = hsv_mask(hsv, vals[:3], vals[3:])
-        cv2.imshow(W, cv2.hconcat([frame, cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)]))
+        view = cv2.hconcat([frame, cv2.cvtColor(mask, cv2.COLOR_GRAY2BGR)]); cv2.imshow(W, cv2.resize(view, None, fx=0.5, fy=0.5))
 
         k = cv2.waitKey(30) & 0xFF
         if k == ord(' '):
@@ -65,7 +68,7 @@ def main():
             if w and h:
                 lo, hi = auto_range(hsv[y:y + h, x:x + w])
                 for n, v in zip(NAMES, lo + hi):
-                    cv2.setTrackbarPos(n, W, v)
+                    cv2.setTrackbarPos(n, "Kontrol", v)
         elif k == ord('s'):
             os.makedirs(os.path.dirname(C.HSV_FILE), exist_ok=True)
             with open(C.HSV_FILE, "w") as f:

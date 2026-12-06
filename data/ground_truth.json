@@ -1,7 +1,7 @@
 {
   "subject_height_cm": 170.0,
-  "object": { "panjang_cm": 14.5, "lebar_cm": 12.5 },
+  "object": { "panjang_cm": 22.5, "lebar_cm": 16.5 },
   "object_override": {
-    "rot": { "panjang_cm": 14.5, "lebar_cm": 2.0 }
+    "rot": { "panjang_cm": 16.5, "lebar_cm": 14.0 }
   }
 }

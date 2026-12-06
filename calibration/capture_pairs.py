@@ -16,7 +16,8 @@ def main():
         cv2.drawChessboardCorners(vL, C.CHESSBOARD, cL, okL)
         cv2.drawChessboardCorners(vR, C.CHESSBOARD, cR, okR)
         cv2.putText(vL, f"saved: {n}", (10, 30), cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-        cv2.imshow("L | R  (s=save, q=quit)", cv2.hconcat([vL, vR]))
+        preview = cv2.resize(cv2.hconcat([vL, vR]), None, fx=0.5, fy=0.5)
+        cv2.imshow("L | R  (s=save, q=quit)", preview)
         k = cv2.waitKey(1) & 0xFF
         if k == ord('s') and okL and okR:
             cv2.imwrite(f"{C.CALIB_DIR}/left/{n:02d}.png", fL)

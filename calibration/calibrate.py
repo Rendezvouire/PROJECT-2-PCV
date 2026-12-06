@@ -55,6 +55,8 @@ def main():
         f"Selisih baris SESUDAH   : rata-rata {dy_rect.mean():.2f} px, maks {dy_rect.max():.2f} px",
     ]
     print("\n".join(summary))
+    if T[0, 0] > 0:
+        print("[!] Kamera kiri & kanan TERTUKAR. Tukar CAM_ID_L dan CAM_ID_R, lalu ambil ulang foto kalibrasi.")
 
     os.makedirs(os.path.dirname(C.CALIB_FILE), exist_ok=True)
     os.makedirs(C.RESULTS_DIR, exist_ok=True)
