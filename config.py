@@ -1,0 +1,26 @@
+CAM_ID = 0
+FRAME_W, FRAME_H = 2560, 720
+WORK_W = 640
+
+CHESSBOARD = (9, 6)
+SQUARE_MM = 25.0
+CALIB_DIR = "data/calib"
+CALIB_FILE = "data/stereo_calib.npz"
+
+SGBM_NUM_DISP = 64
+SGBM_BLOCK = 5
+
+HOG_CONF = 0.5
+HOG_WIN_STRIDE = (8, 8)
+HOG_PADDING = (8, 8)
+HOG_SCALE = 1.05
+HOG_TRIM_Y = 0.125
+HOG_TRIM_X = 0.25
+
+DISP_TOL = 0.15                   
+
+MONO_METHOD = "ground"
+CAM_HEIGHT_MM = 1200
+REF_HEIGHT_MM = 1650
+
+RESULTS_DIR = "results"
