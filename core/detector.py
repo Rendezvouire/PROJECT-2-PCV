@@ -1,7 +1,6 @@
 import cv2, numpy as np
 import config as C
 
-
 class PeopleDetector:
     def __init__(self):
         self.hog = cv2.HOGDescriptor()
@@ -14,7 +13,6 @@ class PeopleDetector:
         if not keep:
             return []
         return merge_boxes([b for b, _ in keep], [s for _, s in keep])
-
 
 def merge_boxes(rects, scores, thr=C.HOG_MERGE):
     """Gabung box yang overlap (intersection / luas box terkecil > thr), rata-rata berbobot skor."""
@@ -34,7 +32,6 @@ def merge_boxes(rects, scores, thr=C.HOG_MERGE):
         box = (r[grp] * s[grp, None]).sum(0) / s[grp].sum()
         out.append(tuple(int(round(v)) for v in box))
     return out
-
 
 def trim_box(box):
     """Buang margin bawaan window HOG supaya box pas dengan badan."""

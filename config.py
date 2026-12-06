@@ -16,7 +16,7 @@ HOG_PADDING = (8, 8)
 HOG_SCALE = 1.05
 HOG_TRIM_Y = 0.125
 HOG_TRIM_X = 0.25
-HOG_MERGE = 0.4
+HOG_MERGE = 0.0
 
 DISP_TOL = 0.15                   
 
@@ -25,3 +25,8 @@ CAM_HEIGHT_MM = 1200
 REF_HEIGHT_MM = 1650
 
 RESULTS_DIR = "results"
+
+HSV_FILE = "data/hsv_range.json"  
+OBJ_MIN_AREA = 300                
+OBJ_NEAR_PERSON = True
+GT_FILE = "data/ground_truth.json"

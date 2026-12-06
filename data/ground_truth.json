@@ -1,0 +1,7 @@
+{
+  "subject_height_cm": 160.0,
+  "object": { "panjang_cm": 20.0, "lebar_cm": 13.0 },
+  "object_override": {
+    "rot": { "panjang_cm": 20.0, "lebar_cm": 5.0 }
+  }
+}
