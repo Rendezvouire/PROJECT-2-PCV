@@ -18,9 +18,11 @@ Program ini hanya memakai **OpenCV dan NumPy**, tanpa deep learning sama sekali.
 
 ## Demo
 
-[video 1]\
-[video 2]\
-[video 3]
+https://github.com/user-attachments/assets/cfaca79b-3c24-4284-8624-cbd2565b5b5c
+
+https://github.com/user-attachments/assets/2d29d50a-5ee1-46f7-a2b6-29397a793227
+
+https://github.com/user-attachments/assets/9ec88fcc-c936-4b82-9c9f-dba9b635b4bc
 
 Kotak **hijau** menandai subjek, sedangkan kotak **ungu** menandai objek. Angka `Z` adalah jarak ke kamera, `T` tinggi, `P` panjang, dan `L` lebar.
 
@@ -132,7 +134,7 @@ $$\text{Ukuran asli} = \frac{\text{ukuran piksel} \times Z}{f}$$
 
 Hasil program (median seluruh frame per video) dibandingkan dengan **ukuran asli** yang diukur manual menggunakan meteran.
 
-[ isi results/evaluasi.md ]
+File asli: [results/evaluasi.md](results/evaluasi.md)
 
 ### Ringkasan
 
