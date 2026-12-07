@@ -1,6 +1,10 @@
-import csv, glob, json, os, re
+import csv, glob, json, os
 import numpy as np
 import config as C
+
+HDR = ["Besaran", "Program (cm)", "Asli (cm)", "Error (cm)", "Error (%)"]
+SUM_HDR = ["Besaran", "Rata-rata error", "Jumlah video"]
+ORDER = [("stereo", "subject"), ("mono", "subject"), ("stereo", "object")]
 
 
 def summarize(path):
@@ -10,51 +14,84 @@ def summarize(path):
         for r in csv.DictReader(f):
             groups.setdefault((r["mode"], r["target"]), []).append(
                 [float(r["Z_mm"]), float(r["A_mm"]), float(r["B_mm"])])
-    return {k: (np.median(np.array(v), axis=0) / 10, len(v)) for k, v in groups.items()}
+    return {k: np.median(np.array(v), axis=0) / 10 for k, v in groups.items()}
 
 
-def row(name, meas, true):
-    e = meas - true
-    return f"| {name} | {meas:.1f} | {true:.1f} | {e:+.1f} | {abs(e) / true * 100:.1f}% |"
-
-
-def main():
+def collect():
     with open(C.GT_FILE, encoding="utf-8") as f:
         gt = json.load(f)
-    lines, errs = [], {}
+    results, errs = [], {}
     for path in sorted(glob.glob(f"{C.RESULTS_DIR}/*.csv")):
-        base = os.path.basename(path)[:-4]                 # stereo_d300_01_20261206_203000
-        tag = base.split("_", 1)[1].rsplit("_", 2)[0]      # d300_01
-        dist = re.match(r"d(\d+)", tag)                    # jarak tanda lantai (cm)
+        base = os.path.basename(path)[:-4]                 # stereo_d450_01_20261207_170056
+        tag = base.split("_", 1)[1].rsplit("_", 2)[0]      # d450_01
         obj_gt = dict(gt["object"])
         for key, ov in gt.get("object_override", {}).items():
             if key in tag:
                 obj_gt.update(ov)
 
-        lines += [f"\n### {tag} ({base})",
-                  "| Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |",
-                  "|---|---|---|---|---|"]
-        for (mode, target), ((Z, A, B), n) in summarize(path).items():
-            items = []
+        s = summarize(path)
+        rows = []
+        for key in ORDER + [k for k in s if k not in ORDER]:
+            if key not in s:
+                continue
+            mode, target = key
+            Z, A, B = s[key]
             if target == "subject":
-                if dist:
-                    items.append((f"Jarak subjek [{mode}]", Z, float(dist.group(1))))
-                items.append((f"Tinggi subjek [{mode}]", A, gt["subject_height_cm"]))
+                rows += [(f"Jarak subjek [{mode}]", Z, None),
+                         (f"Tinggi subjek [{mode}]", A, gt["subject_height_cm"])]
             else:
-                lines.append(f"| Jarak objek [{mode}] | {Z:.1f} | - | - | - |")
-                items += [(f"Panjang objek [{mode}]", A, obj_gt["panjang_cm"]),
-                          (f"Lebar objek [{mode}]", B, obj_gt["lebar_cm"])]
-            for name, meas, true in items:
-                lines.append(row(name, meas, true))
-                errs.setdefault(name, []).append(abs(meas - true) / true * 100)
+                rows += [(f"Jarak objek [{mode}]", Z, None),
+                         (f"Panjang objek [{mode}]", A, obj_gt["panjang_cm"]),
+                         (f"Lebar objek [{mode}]", B, obj_gt["lebar_cm"])]
 
-    lines += ["\n### Ringkasan", "| Besaran | Rata-rata error (%) | Jumlah video |", "|---|---|---|"]
-    lines += [f"| {k} | {np.mean(v):.1f}% | {len(v)} |" for k, v in errs.items()]
-    text = "## Evaluasi\n" + "\n".join(lines) + "\n"
-    print(text)
+        table = []
+        for name, meas, true in rows:
+            if true is None:                               # jarak: tanpa nilai asli
+                table.append([name, f"{meas:.1f}", "-", "-", "-"])
+            else:
+                e = meas - true
+                p = abs(e) / true * 100
+                table.append([name, f"{meas:.1f}", f"{true:.1f}", f"{e:+.1f}", f"{p:.1f}%"])
+                errs.setdefault(name, []).append(p)
+        results.append((tag, table))
+
+    summary = [[k, f"{np.mean(v):.1f}%", str(len(v))] for k, v in errs.items()]
+    return results, summary
+
+
+def fmt_terminal(header, rows):
+    w = [max(len(r[i]) for r in [header] + rows) for i in range(len(header))]
+    line = "+" + "+".join("-" * (x + 2) for x in w) + "+"
+    out = [line, "| " + " | ".join(h.ljust(w[i]) for i, h in enumerate(header)) + " |", line]
+    for r in rows:
+        out.append("| " + " | ".join(c.ljust(w[i]) if i == 0 else c.rjust(w[i])
+                                     for i, c in enumerate(r)) + " |")
+    out.append(line)
+    return "\n".join(out)
+
+
+def fmt_md(header, rows):
+    out = ["| " + " | ".join(header) + " |",
+           "|" + "|".join([":---"] + ["---:"] * (len(header) - 1)) + "|"]
+    out += ["| " + " | ".join(r) + " |" for r in rows]
+    return "\n".join(out)
+
+
+def main():
+    results, summary = collect()
+    for tag, table in results:
+        print(f"\n[{tag}]")
+        print(fmt_terminal(HDR, table))
+    print("\n[RINGKASAN]")
+    print(fmt_terminal(SUM_HDR, summary))
+
+    md = ["## Evaluasi", ""]
+    for tag, table in results:
+        md += [f"### {tag}", fmt_md(HDR, table), ""]
+    md += ["### Ringkasan", fmt_md(SUM_HDR, summary), ""]
     with open(f"{C.RESULTS_DIR}/evaluasi.md", "w", encoding="utf-8") as f:
-        f.write(text)
-    print(f"Tersimpan: {C.RESULTS_DIR}/evaluasi.md (tinggal copy ke README)")
+        f.write("\n".join(md))
+    print(f"\nTersimpan: {C.RESULTS_DIR}/evaluasi.md (siap ditempel ke README)")
 
 
 if __name__ == "__main__":

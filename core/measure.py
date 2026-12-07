@@ -22,13 +22,13 @@ class StereoMeasurer:
         if w < 10 or h < 10:
             return None
         roi = disp[y:y + h, x:x + w]
-        core = roi[h // 4:3 * h // 4, w // 3:2 * w // 3]   # tengah badan
+        core = roi[h // 4:3 * h // 4, w // 3:2 * w // 3]
         v = core[core > 0]
         if v.size < 50:
             return None
         d = float(np.median(v))
         bx, by, bw, bh = self._refine(roi, d, h) or trim_box((0, 0, w, h))
-        Z = self.f * self.B / d                              # mm
+        Z = self.f * self.B / d
         return {"Z": Z, "T": bh * Z / self.f, "L": bw * Z / self.f,
                 "box": (x + bx, y + by, bw, bh)}
 
@@ -41,15 +41,14 @@ class StereoMeasurer:
         if not cnts:
             return None
         r = cv2.boundingRect(max(cnts, key=cv2.contourArea))
-        return r if r[3] > 0.5 * h else None
+        return r if r[3] > 0.65 * h else None
 
-    # ---------- objek yang dipegang ----------
     def measure_object(self, disp, mask, rect):
-        inner = cv2.erode(mask, K, iterations=1)             # hindari tepi (campur background)
+        inner = cv2.erode(mask, K, iterations=1)
         v = disp[(inner > 0) & (disp > 0)]
         if v.size < 30:
             return None
         d = float(np.median(v))
-        Z = self.f * self.B / d                              # mm
+        Z = self.f * self.B / d
         (_, _), (w, h), _ = rect
         return {"Z": Z, "P": max(w, h) * Z / self.f, "L": min(w, h) * Z / self.f, "rect": rect}
