@@ -1,15 +1,15 @@
-# Stereo Vision Measurement
+# *Stereo Vision Measurement*
 
 > Pengukuran Subjek dan Objek dengan Stereo Camera: Pengolahan Citra dan Video oleh
 Catherine Patricia Sindunata (5024241040)
 
 ## Tentang Proyek
 
-Stereo Vision Measurement adalah program yang mengukur **ukuran sebenarnya** dari orang di dalam video beserta **objek yang dipegangnya**, menggunakan dua kamera yang bekerja seperti <u>sepasang mata manusia</u>.
+*Stereo Vision Measurement* adalah program yang mengukur **ukuran sebenarnya** dari orang di dalam video beserta **objek yang dipegangnya**, menggunakan dua kamera yang bekerja seperti <u>sepasang mata manusia</u>.
 
 Prinsipnya sederhana: benda yang **dekat** akan tampak bergeser jauh antara gambar kamera kiri dan kanan, sedangkan benda yang **jauh** hampir tidak bergeser. Pergeseran ini disebut **disparity**. Dari disparity, program bisa menghitung <u>jarak</u> sebuah benda ke kamera, dan dari jarak itu ukuran dalam piksel bisa diubah menjadi **sentimeter**.
 
-Program ini hanya memakai **OpenCV dan NumPy**, tanpa deep learning sama sekali.
+Program ini hanya memakai **OpenCV dan NumPy**.
 
 | Yang diukur | Hasil |
 |---|---|
@@ -32,7 +32,7 @@ Video rekaman mentah (gambar kiri | kanan berdampingan) tersimpan di folder [`da
 
 | Item | Keterangan |
 |---|---|
-| Kamera | **2 kamera mono** yang dipasang berdampingan pada satu rig, berfungsi sebagai stereo camera |
+| Kamera | **2 kamera mono** yang dipasang berdampingan pada satu *rig*, berfungsi sebagai stereo camera |
 | Resolusi | 1280 × 720 per kamera, diproses pada lebar 960 px |
 | Papan catur | 9 × 6 *inner corner*, sisi kotak **2.5 cm** |
 | Subjek | Tinggi badan **170 cm** |
@@ -87,28 +87,28 @@ Rektifikasi "meluruskan" kedua gambar (`stereoRectify` + `remap`) sehingga titik
 **Sesudah** (titik yang sama berada di garis hijau yang sama):
 ![Sesudah rektifikasi](results/rectification_after.png)
 
-### 3. Disparity dan Jarak
+### 3. *Disparity* dan Jarak
 
 Setelah gambar lurus, program mencari seberapa jauh setiap piksel bergeser dari gambar kiri ke gambar kanan menggunakan **StereoSGBM** (*Semi-Global Block Matching*). Hasilnya berupa **disparity map**, yaitu gambar yang setiap pikselnya berisi besar pergeseran tersebut.
 
-Disparity kemudian diubah menjadi jarak dengan rumus triangulasi:
+*Disparity* kemudian diubah menjadi jarak dengan rumus triangulasi:
 
 $$Z = \frac{f \cdot B}{d}$$
 
 | Simbol | Arti |
 |---|---|
 | Z | Jarak ke kamera (mm) |
-| f | Focal length (px) |
-| B | Baseline (mm) |
-| d | Disparity (px) |
+| f | *Focal length* (px) |
+| B | *Baseline* (mm) |
+| d | *Disparity* (px) |
 
-Supaya tahan terhadap noise, nilai d yang dipakai adalah **median** disparity di area subjek atau objek, bukan nilai satu piksel saja.
+Supaya tahan terhadap *noise*, nilai d yang dipakai adalah **median** disparity di area subjek atau objek, bukan nilai satu piksel saja.
 
 ### 4. Deteksi Subjek dan Objek
 
-**Subjek** dideteksi dengan **HOG + SVM**, detektor orang bawaan OpenCV yang mengenali pola bentuk tubuh dari arah gradien. Karena HOG sering menghasilkan beberapa kotak untuk satu orang, kotak yang tumpang tindih digabung menjadi satu. Kalau ada beberapa orang di frame, yang diukur hanya **subjek utama** (kotak tertinggi).
+**Subjek** dideteksi dengan **HOG + SVM**, detektor orang bawaan OpenCV yang mengenali pola bentuk tubuh dari arah gradien. Karena HOG sering menghasilkan beberapa kotak untuk satu orang, kotak yang tumpang tindih digabung menjadi satu. Kalau ada beberapa orang di *frame*, yang diukur hanya **subjek utama** (kotak tertinggi).
 
-Kotak HOG selalu sedikit lebih besar dari badan, jadi program merapikannya dengan **segmentasi berbasis disparity**: piksel yang jaraknya mirip dengan badan subjek dikumpulkan, dibersihkan dengan operasi morfologi, lalu diambil kontur terbesarnya.
+Kotak HOG selalu sedikit lebih besar dari badan, jadi program merapikannya dengan **segmentasi berbasis *disparity***: piksel yang jaraknya mirip dengan badan subjek dikumpulkan, dibersihkan dengan operasi morfologi, lalu diambil kontur terbesarnya.
 
 **Objek** dideteksi dengan **segmentasi warna HSV**. Rentang warna merah kaleng ditentukan langsung dari video menggunakan `tools/hsv_picker.py`: cukup kotakkan area objek, dan rentang HSV dihitung otomatis.
 
@@ -132,7 +132,7 @@ $$\text{Ukuran asli} = \frac{\text{ukuran piksel} \times Z}{f}$$
 
 ## Evaluasi
 
-Hasil program (median seluruh frame per video) dibandingkan dengan **ukuran asli** yang diukur manual menggunakan meteran. Jarak hanya ditampilkan sebagai hasil program.
+Hasil program (median seluruh *frame* per video) dibandingkan dengan **ukuran asli** yang diukur manual menggunakan meteran. Jarak hanya ditampilkan sebagai hasil program.
 
 ### Percobaan 1 — Subjek berdiri diam
 | Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
@@ -186,17 +186,17 @@ Pada percobaan pertama, error pengukuran objek mencapai **77%**. Setelah diperik
 
 | Versi | Perubahan | Error panjang / lebar objek |
 |---|---|---:|
-| v1 | Semua orang dan semua area merah di frame diukur | 77.4% / 57.6% |
+| v1 | Semua orang dan semua area merah di *frame* diukur | 77.4% / 57.6% |
 | v2 | Hanya subjek utama; objek dibatasi di area badan dan jarak ±80 cm | **4.2% / 6.5%** |
 
 ### Keterbatasan
 
 | Keterbatasan | Penjelasan |
 |---|---|
-| **Sudut pandang kamera sempit** | Sudut pandang vertikal kamera hanya ±33°. Pada jarak ±4 m, kaki subjek keluar dari frame, sehingga rekaman tersebut <u>tidak digunakan</u> dalam evaluasi |
+| **Sudut pandang kamera sempit** | Sudut pandang vertikal kamera hanya ±33°. Pada jarak ±4 m, kaki subjek keluar dari *frame*, sehingga rekaman tersebut <u>tidak digunakan</u> dalam evaluasi |
 | **Jarak tidak dievaluasi** | Saat pengambilan data tidak tersedia meteran, sehingga posisi berdiri (±4.5 m dan ±5 m) hanya perkiraan. Jarak ditampilkan sebagai hasil program saja |
-| **Ketelitian berkurang di jarak jauh** | Error jarak tumbuh kuadratik: ΔZ ≈ Z² / (f·B) × Δd. Selisih 1 px disparity setara **±20 cm** pada jarak 4.5 m |
-| **Permukaan polos** | SGBM kesulitan mencocokkan area tanpa tekstur, misalnya baju terang di depan dinding putih, sehingga disparity di area itu bolong |
+| **Ketelitian berkurang di jarak jauh** | Error jarak tumbuh kuadratik: ΔZ ≈ Z² / (f·B) × Δd. Selisih 1 px *disparity* setara **±20 cm** pada jarak 4.5 m |
+| **Permukaan polos** | SGBM kesulitan mencocokkan area tanpa tekstur, misalnya baju terang di depan dinding putih, sehingga *disparity* di area itu bolong |
 | **Dua kamera tidak 100% sinkron** | Kedua kamera adalah perangkat terpisah, jadi gerakan cepat membuat pasangan gambar sedikit tidak cocok. Ini juga menjelaskan RMS stereo yang lebih tinggi dari RMS per kamera |
 | **Tebal objek tidak terukur** | Pada rekaman objek diputar, sisi objek tidak menghadap lurus ke kamera, sehingga hasilnya tidak valid |
 | **FPS ±3.5** | HOG dan SGBM cukup berat untuk CPU. Karena input berupa video rekaman, FPS rendah tidak memengaruhi hasil pengukuran |
@@ -206,7 +206,7 @@ Pada percobaan pertama, error pengukuran objek mencapai **77%**. Setelah diperik
 | Input | Fungsi |
 |---|---|
 | `P` | Pause / lanjutkan video |
-| `S` | Simpan screenshot ke folder `results/` |
+| `S` | Simpan *screenshot* ke folder `results/` |
 | `Q` | Keluar dari program |
 
 **Kontrol pada tools pendukung:**
@@ -297,5 +297,5 @@ Catatan: Jalankan semua perintah dari **dalam folder proyek**, dan gunakan `pyth
 ## Teknologi
 
 - **Python** — bahasa pemrograman
-- **OpenCV** — kalibrasi & rektifikasi kamera, StereoSGBM, HOG people detector, segmentasi warna, morfologi, kontur, dan tampilan
-- **NumPy** — operasi array, mask, dan perhitungan statistik
+- **OpenCV** — kalibrasi & rektifikasi kamera, StereoSGBM, HOG *people detector*, segmentasi warna, morfologi, kontur, dan tampilan
+- **NumPy** — operasi *array*, *mask*, dan perhitungan statistik
