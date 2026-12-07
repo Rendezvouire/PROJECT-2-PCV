@@ -267,7 +267,7 @@ Catatan: Gunakan **OpenCV 4.x**. Mulai OpenCV 5, `HOGDescriptor` dipindahkan ke 
 **Mengukur dari video rekaman** (cukup langkah ini kalau data kalibrasi sudah ada):
 
 ```bash
-python main.py --source data/recordings/d450_01.avi --log --save
+python main.py --source data/recordings/Percobaan_1.avi --log --save
 python -m tools.evaluate
 ```
 
@@ -282,13 +282,13 @@ python -m calibration.capture_pairs
 python -m calibration.calibrate
 
 # 3. Rekam video
-python -m tools.record d450
+python -m tools.record Percobaan_1.avi
 
 # 4. Tentukan warna objek
-python -m tools.hsv_picker --source data/recordings/d450_01.avi
+python -m tools.hsv_picker --source data/recordings/Percobaan_1.avi
 
 # 5. Ukur dan evaluasi
-python main.py --source data/recordings/d450_01.avi --log --save
+python main.py --source data/recordings/Percobaan_1.avi --log --save
 python -m tools.evaluate
 ```
 
