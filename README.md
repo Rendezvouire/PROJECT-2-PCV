@@ -132,9 +132,43 @@ $$\text{Ukuran asli} = \frac{\text{ukuran piksel} \times Z}{f}$$
 
 ## Evaluasi
 
-Hasil program (median seluruh frame per video) dibandingkan dengan **ukuran asli** yang diukur manual menggunakan meteran.
+Hasil program (median seluruh frame per video) dibandingkan dengan **ukuran asli** yang diukur manual menggunakan meteran. Jarak hanya ditampilkan sebagai hasil program, karena posisi berdiri saat perekaman merupakan perkiraan.
 
-File asli: [results/evaluasi.md](results/evaluasi.md)
+### d450_01 (berdiri di ±4.5 m)
+| Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
+|:---|---:|---:|---:|---:|
+| Jarak subjek | 378.6 | - | - | - |
+| Tinggi subjek | 154.5 | 170.0 | -15.5 | 9.1% |
+| Jarak objek | 386.7 | - | - | - |
+| Panjang objek | 21.9 | 22.5 | -0.6 | 2.7% |
+| Lebar objek | 16.2 | 16.5 | -0.3 | 1.7% |
+
+### d500_01 (berdiri di ±5 m)
+| Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
+|:---|---:|---:|---:|---:|
+| Jarak subjek | 455.4 | - | - | - |
+| Tinggi subjek | 170.8 | 170.0 | +0.8 | 0.5% |
+| Jarak objek | 438.1 | - | - | - |
+| Panjang objek | 21.3 | 22.5 | -1.2 | 5.4% |
+| Lebar objek | 15.6 | 16.5 | -0.9 | 5.8% |
+
+### walk_01 (berjalan mendekati kamera)
+| Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
+|:---|---:|---:|---:|---:|
+| Jarak subjek | 542.5 | - | - | - |
+| Tinggi subjek | 164.5 | 170.0 | -5.5 | 3.2% |
+| Jarak objek | 513.2 | - | - | - |
+| Panjang objek | 21.5 | 22.5 | -1.0 | 4.6% |
+| Lebar objek | 14.5 | 16.5 | -2.0 | 12.0% |
+
+### Ringkasan
+| Besaran | Rata-rata error | Jumlah video |
+|:---|---:|---:|
+| Tinggi subjek | **4.3%** | 3 |
+| Panjang objek | **4.2%** | 3 |
+| Lebar objek | **6.5%** | 3 |
+
+File hasil evaluasi asli: [`results/evaluasi.md`](results/evaluasi.md)
 
 ### Ringkasan
 
