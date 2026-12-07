@@ -11,7 +11,6 @@ from core.fps import FPSCounter
 from utils.draw import draw_result, draw_object, draw_fps, disparity_colormap
 from utils.logger import CSVLogger
 
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mode", choices=["stereo", "mono", "compare"], default="stereo")
@@ -46,30 +45,30 @@ def main():
         boxes = det.detect(gL)
         views, rows, disp = [], [], None
 
+        main_box = max(boxes, key=lambda b: b[3]) if boxes else None   # subjek utama = box tertinggi
+
         if use_stereo:
             disp = depth.compute(gL, cv2.cvtColor(R, cv2.COLOR_BGR2GRAY))
             vis = L.copy()
-            for b in boxes:
-                r = stereo.measure(disp, b)
-                if r:
-                    draw_result(vis, r)
-                    rows.append(("stereo", "subject", r))
-            if objdet.ok:
-                o = objdet.detect(L, boxes)
-                if o:
-                    r = stereo.measure_object(disp, *o)
-                    if r:
-                        draw_object(vis, r)
-                        rows.append(("stereo", "object", r))
+            subj = stereo.measure(disp, main_box) if main_box else None
+            if subj:
+                draw_result(vis, subj)
+                rows.append(("stereo", "subject", subj))
+                if objdet.ok:
+                    o = objdet.detect(L, [main_box])
+                    if o:
+                        r = stereo.measure_object(disp, *o)
+                        if r and abs(r["Z"] - subj["Z"]) < C.OBJ_MAX_DZ:
+                            draw_object(vis, r)
+                            rows.append(("stereo", "object", r))
             views.append(("STEREO", vis))
 
         if use_mono:
             vis = L.copy()
-            for b in boxes:
-                r = mono.measure(b)
-                if r:
-                    draw_result(vis, r, (255, 128, 0))
-                    rows.append(("mono", "subject", r))
+            r = mono.measure(main_box) if main_box else None
+            if r:
+                draw_result(vis, r, (255, 128, 0))
+                rows.append(("mono", "subject", r))
             views.append(("MONO", vis))
 
         f = fps.tick()

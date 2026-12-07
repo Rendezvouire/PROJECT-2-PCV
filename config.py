@@ -31,4 +31,5 @@ RESULTS_DIR = "results"
 HSV_FILE = "data/hsv_range.json"  
 OBJ_MIN_AREA = 300                
 OBJ_NEAR_PERSON = True
+OBJ_MAX_DZ = 800
 GT_FILE = "data/ground_truth.json"
