@@ -1,6 +1,6 @@
 ## Evaluasi
 
-### d450_01
+### Percobaan_1
 | Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
 |:---|---:|---:|---:|---:|
 | Jarak subjek [stereo] | 378.6 | - | - | - |
@@ -9,7 +9,7 @@
 | Panjang objek [stereo] | 21.9 | 22.5 | -0.6 | 2.7% |
 | Lebar objek [stereo] | 16.2 | 16.5 | -0.3 | 1.7% |
 
-### d500_01
+### Percobaan_2
 | Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
 |:---|---:|---:|---:|---:|
 | Jarak subjek [stereo] | 455.4 | - | - | - |
@@ -18,7 +18,7 @@
 | Panjang objek [stereo] | 21.3 | 22.5 | -1.2 | 5.4% |
 | Lebar objek [stereo] | 15.6 | 16.5 | -0.9 | 5.8% |
 
-### walk_01
+### Percobaan_3
 | Besaran | Program (cm) | Asli (cm) | Error (cm) | Error (%) |
 |:---|---:|---:|---:|---:|
 | Jarak subjek [stereo] | 542.5 | - | - | - |
