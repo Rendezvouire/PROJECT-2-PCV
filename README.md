@@ -24,6 +24,8 @@ https://github.com/user-attachments/assets/2d29d50a-5ee1-46f7-a2b6-29397a793227
 
 https://github.com/user-attachments/assets/9ec88fcc-c936-4b82-9c9f-dba9b635b4bc
 
+*Drive* video demo: https://drive.google.com/drive/folders/1cPwC8vWKhwQuMIEkNVNgWI7ZNrDth_kj?usp=sharing 
+
 Kotak hijau menandai subjek, sedangkan kotak ungu menandai objek. Angka pada `Z` adalah jarak ke kamera, `T` tinggi, `P` panjang, dan `L` lebar.
 
 Video rekaman mentah (gambar kiri | kanan berdampingan) tersimpan di folder [`data/recordings/`](data/recordings/).
